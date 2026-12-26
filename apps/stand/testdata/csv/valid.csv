@@ -1,0 +1,5 @@
+timestamp_ms,sensor,temperature_c
+0,A,80
+100,A,90
+200,A,95
+300,A,85
