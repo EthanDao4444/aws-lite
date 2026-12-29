@@ -7,17 +7,17 @@ import (
 
 // sentinel errors
 var (
-	ErrEmptyCSV 		= errors.New("empty CSV") // ErrEmptyCSV: input contains no CSV records.
-	ErrInvalidHeader 	= errors.New("invalid CSV header")
-	ErrInvalidInput 	= errors.New("invalid input")
-	ErrEmptyRun = errors.New("empty run")
+	ErrEmptyCSV      = errors.New("empty CSV") // ErrEmptyCSV: input contains no CSV records.
+	ErrInvalidHeader = errors.New("invalid CSV header")
+	ErrInvalidInput  = errors.New("invalid input")
+	ErrEmptyRun      = errors.New("empty run")
 )
 
 // BadRowError identifies an invalid CSV data record.
 // Row is one-based and excludes the header.
 type BadRowError struct {
 	Row int
-	Err	error
+	Err error
 }
 
 func (e *BadRowError) Error() string {

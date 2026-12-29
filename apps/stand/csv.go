@@ -7,5 +7,5 @@ import (
 )
 
 func ReadTemperatures(r io.Reader) ([]int, error) {
-	return nil, ErrInvalidInput	
+	return nil, ErrInvalidInput
 }
