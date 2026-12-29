@@ -1,10 +1,5 @@
 package stand
 
-import "errors"
-
-// ErrEmptyRun is returned when there are no readings to summarize.
-var ErrEmptyRun = errors.New("empty run")
-
 // hotThresholdC is the temperature at or above which a reading is counted.
 const hotThresholdC = 90
 
@@ -31,7 +26,7 @@ func Summarize(readings []int) (Summary, error) {
 	sum := 0
 	for _, c := range readings {
 		sum += c
-		s.MaximumC = max(s.MaximumC, c) // built in since Go 1.21
+		s.MaximumC = max(s.MaximumC, c)
 		if c >= hotThresholdC {
 			s.AtOrAbove++
 		}
