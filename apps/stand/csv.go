@@ -2,6 +2,8 @@ package stand
 
 import (
 	"encoding/csv"
+	"errors"
+	"fmt"
 	"io"
 	"slices"
 	"strconv"
@@ -12,11 +14,11 @@ func ReadTemperatures(r io.Reader) ([]int, error) {
 	header, err := reader.Read()
 
 	if err == io.EOF {
-		return nil, ErrEmptyCSV
+		return nil, fmt.Errorf("no header: %w", ErrEmptyCSV)
 	}
 
 	if err != nil {
-		return nil, ErrInvalidHeader
+		return nil, fmt.Errorf("parsing header: %w", err)
 	}
 
 	// check if header is valid
@@ -27,7 +29,7 @@ func ReadTemperatures(r io.Reader) ([]int, error) {
 	}
 
 	if !slices.Equal(header, expectedHeader) {
-		return nil, ErrInvalidHeader
+		return nil, fmt.Errorf("header is not the same as expected header: %w", ErrInvalidHeader)
 	}
 
 	var temperatures []int
@@ -40,17 +42,25 @@ func ReadTemperatures(r io.Reader) ([]int, error) {
 			break
 		}
 
-		if err != nil {
-			return nil, ErrInvalidInput
-		}
+		rowNumber++
 
-		rowNumber += 1
+		if err != nil {
+			var parseErr *csv.ParseError
+
+			if errors.As(err, &parseErr) {
+				return nil, &BadRowError{
+					Row: rowNumber,
+					Err: err,
+				}
+			}
+			return nil, fmt.Errorf("error when reading input: %w", err)
+		}
 
 		temperature, err := strconv.Atoi(record[2])
 		if err != nil {
 			return nil, &BadRowError{
 				Row: rowNumber,
-				Err: ErrInvalidInput,
+				Err: err,
 			}
 		}
 

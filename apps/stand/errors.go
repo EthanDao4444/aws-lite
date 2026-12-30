@@ -20,6 +20,10 @@ type BadRowError struct {
 	Err error
 }
 
+func (e *BadRowError) Is(target error) bool {
+    return target == ErrInvalidInput
+}
+
 func (e *BadRowError) Error() string {
 	return fmt.Sprintf("bad row %d: %v", e.Row, e.Err)
 }
