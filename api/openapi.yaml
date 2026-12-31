@@ -118,7 +118,12 @@ components:
         retryable:
           type: boolean
         details:
-          type: object
+          $ref: '#/components/schemas/Details'
+    Details:
+      type: object
+      properties:
+        job:
+          type: string
     ErrorResponse:
       type: object
       required:

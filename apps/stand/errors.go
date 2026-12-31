@@ -21,7 +21,7 @@ type BadRowError struct {
 }
 
 func (e *BadRowError) Is(target error) bool {
-    return target == ErrInvalidInput
+	return target == ErrInvalidInput
 }
 
 func (e *BadRowError) Error() string {
