@@ -1,0 +1,128 @@
+openapi: 3.1.0
+
+info:
+  title: Project API
+  version: 1.0.0
+
+paths:
+  /v1/projects:
+    post:
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProjectRequest'
+      responses:
+        "201":
+          description: Project created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        "400":
+          description: Invalid field
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        "409":
+          description: Project name already exists within tenant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v1/projects/{projectId}:
+    get:
+      summary: Retrieve a project by ID
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 1
+      responses:
+        "200":
+          description: Project retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        "404":
+          description: Project not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    CreateProjectRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+      properties:
+        name:
+          $ref: '#/components/schemas/ProjectName'
+    Project:
+      type: object
+      required:
+        - id
+        - tenant
+        - name
+        - generation
+      properties:
+        id:
+          type: string
+          description: server-generated opaque project ID
+          minLength: 1
+        tenant:
+          type: string
+          minLength: 1
+        name:
+          $ref: '#/components/schemas/ProjectName'
+        generation:
+          $ref: '#/components/schemas/Generation'
+    ProjectName:
+      type: string
+      description: Human-readable project name
+      pattern: '^[a-z][a-z0-9-]{0,47}$'
+      examples:
+        - "fumble-dating-app"
+        - "stand"
+    Generation:
+      type: string
+      description: Positive, base-10 resource revision counter
+      pattern: '^[1-9][0-9]*$'
+      maxLength: 19
+      examples:
+        - "1"
+        - "123456789"
+    Error: 
+      type: object
+      required:
+        - code
+        - message
+        - requestId
+        - retryable
+      properties: 
+        code:
+          type: string
+        message:
+          type: string
+        requestId:
+          type: string
+        retryable:
+          type: boolean
+        details:
+          type: object
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          $ref: '#/components/schemas/Error'
