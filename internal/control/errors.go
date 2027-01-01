@@ -1,6 +1,12 @@
 package control
 
+import "errors"
+
 type Details map[string]any
+
+var (
+	ErrInvalidProjectName = errors.New("invalid project name")
+)
 
 type APIError struct {
 	Code      string  `json:"code"`
